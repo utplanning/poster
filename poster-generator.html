@@ -129,7 +129,7 @@
     .panel-title {
       font-size: 18px;
       font-weight: 800;
-      color: var(--ut-blue, #003366);
+      color: var(--accent-2);
       margin-bottom: 4px;
     }
 
@@ -142,7 +142,7 @@
 
     /* ================= Form ================= */
     .f-group {
-      border: 1px solid var(--line, #e2e8f0);
+      border: 1px solid var(--accent-line);
       border-radius: 10px;
       padding: 12px;
       margin-bottom: 12px;
@@ -151,10 +151,17 @@
     .f-group h3 {
       font-size: 13px;
       font-weight: 800;
-      color: #003366;
+      color: var(--accent-2);
       margin-bottom: 10px;
       padding-bottom: 6px;
       border-bottom: 1px dashed var(--accent-line);
+    }
+
+    .f-subtitle {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin: 10px 0 6px;
     }
 
     .f-row {
@@ -193,6 +200,64 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
+    }
+
+    /* Dynamic person rows */
+    .f-person {
+      display: grid;
+      grid-template-columns: 1fr 1fr 32px;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .f-person input {
+      font-family: inherit;
+      font-size: 12.5px;
+      padding: 7px 9px;
+      border: 1px solid var(--accent-line);
+      border-radius: 7px;
+      background: var(--panel, #f8fafc);
+      color: var(--text-main);
+      width: 100%;
+    }
+
+    .f-person input[data-pkey="en"] {
+      direction: ltr;
+      text-align: left;
+    }
+
+    .btn-remove {
+      background: #fee2e2;
+      color: #b91c1c;
+      border: none;
+      border-radius: 7px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 0;
+    }
+
+    .btn-remove:hover { background: #fecaca; }
+
+    .btn-add {
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      border: 1px dashed var(--accent-line);
+      border-radius: 7px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 12px;
+      width: 100%;
+    }
+
+    .btn-add:hover { filter: brightness(0.96); }
+
+    .f-empty {
+      font-size: 11px;
+      color: var(--text-muted);
+      padding: 6px 2px;
     }
 
     .opt-check {
@@ -276,7 +341,6 @@
       padding-bottom: 40px;
     }
 
-    /* Fixed-size preview frames (scaled-down posters) */
     .preview-frame {
       overflow: hidden;
       border-radius: 6px;
@@ -284,7 +348,7 @@
     }
 
     .pv-wrap {
-      transform-origin: top right;
+      transform-origin: top left;
     }
 
     .pv-wrap.pv-p { transform: scale(0.56); }   /* 1080x1350 -> 605x756 */
@@ -613,6 +677,8 @@
       align-items: baseline;
       gap: 10px;
     }
+
+    .pv-p .person-name + .person-name { margin-top: 8px; }
 
     .pv-p .name-en { font-size: 14px; font-weight: 500; color: var(--text-soft); }
 
@@ -968,7 +1034,7 @@
       <div class="panel-title">🎛️ سازنده پوستر رویداد</div>
       <div class="panel-sub">
         مشخصات رویداد را وارد کنید؛ پیش‌نمایش زنده هر دو قالب (عمودی و افقی) به‌روز می‌شود.
-        در پایان با دکمه‌های «دانلود PNG» تصویر نهایی را ذخیره کنید.
+        برای افزودن افراد بیشتر از دکمه «＋ افزودن» استفاده کنید.
       </div>
 
       <form id="eventForm" autocomplete="off">
@@ -1059,80 +1125,24 @@
 
         <div class="f-group">
           <h3>۴) کمیته علمی</h3>
-          <div class="f-two">
-            <div class="f-row">
-              <label>استاد راهنما (فارسی)</label>
-              <input type="text" data-key="supFa">
-            </div>
-            <div class="f-row">
-              <label>استاد راهنما (انگلیسی)</label>
-              <input type="text" data-key="supEn">
-            </div>
-          </div>
-          <div class="f-two">
-            <div class="f-row">
-              <label>استاد مشاور (فارسی)</label>
-              <input type="text" data-key="advFa">
-            </div>
-            <div class="f-row">
-              <label>استاد مشاور (انگلیسی)</label>
-              <input type="text" data-key="advEn">
-            </div>
-          </div>
-          <div class="f-two">
-            <div class="f-row">
-              <label>مشاور دوم (فارسی)</label>
-              <input type="text" data-key="adv2Fa">
-            </div>
-            <div class="f-row">
-              <label>مشاور دوم (انگلیسی)</label>
-              <input type="text" data-key="adv2En">
-            </div>
-          </div>
+          <div class="f-subtitle">استاد راهنما / راهنمایان (Supervisor)</div>
+          <div id="form-supervisors"></div>
+          <button type="button" class="btn-add" onclick="addPerson('supervisors')">＋ افزودن استاد راهنما</button>
+
+          <div class="f-subtitle">استاد مشاور / مشاوران (Advisor)</div>
+          <div id="form-advisors"></div>
+          <button type="button" class="btn-add" onclick="addPerson('advisors')">＋ افزودن استاد مشاور</button>
         </div>
 
         <div class="f-group">
           <h3>۵) داوران</h3>
-          <div class="f-two">
-            <div class="f-row">
-              <label>داور داخلی ۱ (فارسی)</label>
-              <input type="text" data-key="intEx1Fa">
-            </div>
-            <div class="f-row">
-              <label>داور داخلی ۱ (انگلیسی)</label>
-              <input type="text" data-key="intEx1En">
-            </div>
-          </div>
-          <div class="f-two">
-            <div class="f-row">
-              <label>داور داخلی ۲ (فارسی)</label>
-              <input type="text" data-key="intEx2Fa">
-            </div>
-            <div class="f-row">
-              <label>داور داخلی ۲ (انگلیسی)</label>
-              <input type="text" data-key="intEx2En">
-            </div>
-          </div>
-          <div class="f-two">
-            <div class="f-row">
-              <label>داور خارجی ۱ (فارسی)</label>
-              <input type="text" data-key="extEx1Fa">
-            </div>
-            <div class="f-row">
-              <label>داور خارجی ۱ (انگلیسی)</label>
-              <input type="text" data-key="extEx1En">
-            </div>
-          </div>
-          <div class="f-two">
-            <div class="f-row">
-              <label>داور خارجی ۲ (فارسی)</label>
-              <input type="text" data-key="extEx2Fa">
-            </div>
-            <div class="f-row">
-              <label>داور خارجی ۲ (انگلیسی)</label>
-              <input type="text" data-key="extEx2En">
-            </div>
-          </div>
+          <div class="f-subtitle">داوران داخلی (Internal Examiners)</div>
+          <div id="form-intExaminers"></div>
+          <button type="button" class="btn-add" onclick="addPerson('intExaminers')">＋ افزودن داور داخلی</button>
+
+          <div class="f-subtitle">داوران خارجی (External Examiners)</div>
+          <div id="form-extExaminers"></div>
+          <button type="button" class="btn-add" onclick="addPerson('extExaminers')">＋ افزودن داور خارجی</button>
         </div>
 
         <div class="f-group">
@@ -1215,8 +1225,7 @@
 
         <div class="f-group">
           <h3>۹) بخش‌های اختیاری و لوگو</h3>
-          <label class="opt-check"><input type="checkbox" data-opt-toggle="advisor"> استاد مشاور (Advisor)</label>
-          <label class="opt-check"><input type="checkbox" data-opt-toggle="advisor2"> استاد مشاور دوم (Second Advisor)</label>
+          <label class="opt-check"><input type="checkbox" data-opt-toggle="advisor"> استاد مشاور (Advisors)</label>
           <label class="opt-check"><input type="checkbox" data-opt-toggle="examiners" checked> داوران داخلی و خارجی (Examiners)</label>
           <label class="opt-check"><input type="checkbox" data-opt-toggle="keywords"> کلمات کلیدی و چکیده (Keywords)</label>
           <label class="opt-check"><input type="checkbox" data-opt-toggle="qr"> QR و لینک مجازی (QR)</label>
@@ -1323,77 +1332,29 @@
                   <span>کمیته علمی</span>
                   <span class="en-sub">Academic Committee</span>
                 </div>
-                <div class="person-row">
-                  <div class="person-label">
-                    <span>استاد راهنما</span>
-                    <span class="label-en">Supervisor</span>
-                  </div>
-                  <div class="person-name">
-                    <span data-fill="supFa"></span>
-                    <span class="name-en" data-fill="supEn"></span>
-                  </div>
-                </div>
-                <div class="person-row opt-block" data-opt="advisor">
-                  <div class="person-label">
-                    <span>استاد مشاور</span>
-                    <span class="label-en">Advisor</span>
-                  </div>
-                  <div class="person-name">
-                    <span data-fill="advFa"></span>
-                    <span class="name-en" data-fill="advEn"></span>
-                  </div>
-                </div>
-                <div class="person-row opt-block" data-opt="advisor2">
-                  <div class="person-label">
-                    <span>استاد مشاور دوم</span>
-                    <span class="label-en">Second Advisor</span>
-                  </div>
-                  <div class="person-name">
-                    <span data-fill="adv2Fa"></span>
-                    <span class="name-en" data-fill="adv2En"></span>
-                  </div>
-                </div>
+                <div class="person-row" id="p-supervisors"></div>
+                <div class="person-row opt-block" data-opt="advisor" id="p-advisors"></div>
               </div>
             </div>
 
-            <section class="examiners-card opt-block" data-opt="examiners">
-              <div>
-                <div class="card-header">
-                  <span>داوران داخلی</span>
-                  <span class="en-sub">Internal Examiners</span>
-                </div>
-                <div class="person-row">
-                  <div class="person-name">
-                    <span data-fill="intEx1Fa"></span>
-                    <span class="name-en" data-fill="intEx1En"></span>
+            <div class="opt-block" data-opt="examiners">
+              <section class="examiners-card" id="p-examiners-card">
+                <div id="p-int-col">
+                  <div class="card-header">
+                    <span>داوران داخلی</span>
+                    <span class="en-sub">Internal Examiners</span>
                   </div>
+                  <div id="p-int-examiners"></div>
                 </div>
-                <div class="person-row">
-                  <div class="person-name">
-                    <span data-fill="intEx2Fa"></span>
-                    <span class="name-en" data-fill="intEx2En"></span>
+                <div id="p-ext-col">
+                  <div class="card-header">
+                    <span>داوران خارجی</span>
+                    <span class="en-sub">External Examiners</span>
                   </div>
+                  <div id="p-ext-examiners"></div>
                 </div>
-              </div>
-              <div>
-                <div class="card-header">
-                  <span>داوران خارجی</span>
-                  <span class="en-sub">External Examiners</span>
-                </div>
-                <div class="person-row">
-                  <div class="person-name">
-                    <span data-fill="extEx1Fa"></span>
-                    <span class="name-en" data-fill="extEx1En"></span>
-                  </div>
-                </div>
-                <div class="person-row">
-                  <div class="person-name">
-                    <span data-fill="extEx2Fa"></span>
-                    <span class="name-en" data-fill="extEx2En"></span>
-                  </div>
-                </div>
-              </div>
-            </section>
+              </section>
+            </div>
 
             <section class="schedule-bar">
               <div class="schedule-item">
@@ -1528,31 +1489,10 @@
                     <span>کمیته علمی و داوران</span>
                     <span class="en-label">Committee &amp; Examiners</span>
                   </div>
-                  <div class="person-row">
-                    <span class="role-badge">استاد راهنما:</span>
-                    <span class="person-name-fa" data-fill="supFa"></span>
-                    <span class="person-name-en" data-fill="supEn"></span>
-                  </div>
-                  <div class="person-row opt-block" data-opt="advisor">
-                    <span class="role-badge">استاد مشاور:</span>
-                    <span class="person-name-fa" data-fill="advFa"></span>
-                    <span class="person-name-en" data-fill="advEn"></span>
-                  </div>
-                  <div class="person-row opt-block" data-opt="advisor2">
-                    <span class="role-badge">مشاور دوم:</span>
-                    <span class="person-name-fa" data-fill="adv2Fa"></span>
-                    <span class="person-name-en" data-fill="adv2En"></span>
-                  </div>
-                  <div class="person-row opt-block" data-opt="examiners">
-                    <span class="role-badge">داور داخلی:</span>
-                    <span class="person-name-fa compact" data-fill="intExCombined"></span>
-                    <span class="person-name-en compact" data-fill="intExCombinedEn"></span>
-                  </div>
-                  <div class="person-row opt-block" data-opt="examiners">
-                    <span class="role-badge">داور خارجی:</span>
-                    <span class="person-name-fa compact" data-fill="extExCombined"></span>
-                    <span class="person-name-en compact" data-fill="extExCombinedEn"></span>
-                  </div>
+                  <div id="l-supervisors"></div>
+                  <div class="opt-block" data-opt="advisor" id="l-advisors"></div>
+                  <div class="opt-block" data-opt="examiners" id="l-int-examiners"></div>
+                  <div class="opt-block" data-opt="examiners" id="l-ext-examiners"></div>
                 </div>
 
                 <div class="bottom-widget">
@@ -1607,7 +1547,7 @@
           onerror="window.__noHtml2Canvas = true"></script>
   <script>
     /* ============================================================
-       Event Poster Generator — School of Urban Planning, UT
+       Event Poster Generator — School of Urban Planning & Architecture
        ============================================================ */
 
     var DEFENSE_TYPES = {
@@ -1636,7 +1576,99 @@
       applyTheme(current === 'light' ? 'dark' : 'light');
     }
 
-    /* ---------- Demo data: current PhD defense event ---------- */
+    /* ---------- People (dynamic lists) ---------- */
+    var PEOPLE = {
+      supervisors: [{ fa: 'نام استاد راهنما', en: 'Supervisor Name' }],
+      advisors: [],
+      intExaminers: [{ fa: 'نام داور داخلی', en: 'Internal Examiner' }],
+      extExaminers: [{ fa: 'نام داور خارجی', en: 'External Examiner' }]
+    };
+
+    var GROUP_LABELS = {
+      supervisors: { fa: 'استاد راهنما', en: 'Supervisor', role: 'استاد راهنما:' },
+      advisors: { fa: 'استاد مشاور', en: 'Advisor', role: 'استاد مشاور:' },
+      intExaminers: { fa: 'داوران داخلی', en: 'Internal Examiners', role: 'داور داخلی:' },
+      extExaminers: { fa: 'داوران خارجی', en: 'External Examiners', role: 'داور خارجی:' }
+    };
+
+    function esc(s) {
+      return String(s == null ? '' : s)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function normalizePeople(raw) {
+      var out = {};
+      Object.keys(PEOPLE).forEach(function (g) {
+        var list = raw && Array.isArray(raw[g]) ? raw[g] : [];
+        out[g] = list
+          .map(function (p) { return { fa: String((p && p.fa) || ''), en: String((p && p.en) || '') }; })
+          .filter(function (p) { return p.fa.trim() || p.en.trim(); });
+      });
+      return out;
+    }
+
+    function renderPeopleForm() {
+      Object.keys(PEOPLE).forEach(function (g) {
+        var wrap = document.getElementById('form-' + g);
+        wrap.innerHTML = '';
+        if (!PEOPLE[g].length) {
+          var empty = document.createElement('div');
+          empty.className = 'f-empty';
+          empty.textContent = 'هنوز کسی اضافه نشده است';
+          wrap.appendChild(empty);
+        }
+        PEOPLE[g].forEach(function (p, i) {
+          var row = document.createElement('div');
+          row.className = 'f-person';
+
+          var fa = document.createElement('input');
+          fa.type = 'text';
+          fa.value = p.fa;
+          fa.placeholder = 'نام به فارسی';
+          fa.setAttribute('data-person', g);
+          fa.setAttribute('data-idx', i);
+          fa.setAttribute('data-pkey', 'fa');
+
+          var en = document.createElement('input');
+          en.type = 'text';
+          en.value = p.en;
+          en.placeholder = 'Name in English';
+          en.setAttribute('data-person', g);
+          en.setAttribute('data-idx', i);
+          en.setAttribute('data-pkey', 'en');
+
+          var del = document.createElement('button');
+          del.type = 'button';
+          del.className = 'btn-remove';
+          del.title = 'حذف این نفر';
+          del.textContent = '✕';
+          del.onclick = function () { removePerson(g, i); };
+
+          row.appendChild(fa);
+          row.appendChild(en);
+          row.appendChild(del);
+          wrap.appendChild(row);
+        });
+      });
+    }
+
+    function addPerson(g) {
+      PEOPLE[g].push({ fa: '', en: '' });
+      renderPeopleForm();
+      applyData();
+      var rows = document.querySelectorAll('#form-' + g + ' .f-person input[data-pkey="fa"]');
+      if (rows.length) rows[rows.length - 1].focus();
+    }
+
+    function removePerson(g, i) {
+      PEOPLE[g].splice(i, 1);
+      renderPeopleForm();
+      applyData();
+    }
+
+    /* ---------- Demo data (generic placeholders) ---------- */
     var DEMO = {
       type: 'proposal',
       badgeFa: 'جلسه دفاع از پروپوزال',
@@ -1653,13 +1685,6 @@
       studentEn: 'Student Full Name',
       degreeFa: 'مقطع و رشته تحصیلی',
       degreeEn: 'Degree & Program',
-      supFa: 'نام استاد راهنما',
-      supEn: 'Supervisor Name',
-      advFa: '', advEn: '', adv2Fa: '', adv2En: '',
-      intEx1Fa: 'نام داور داخلی اول', intEx1En: 'Internal Examiner 1',
-      intEx2Fa: 'نام داور داخلی دوم', intEx2En: 'Internal Examiner 2',
-      extEx1Fa: 'نام داور خارجی اول', extEx1En: 'External Examiner 1',
-      extEx2Fa: 'نام داور خارجی دوم', extEx2En: 'External Examiner 2',
       dateFa: 'روز و تاریخ | ساعت برگزاری',
       dateEn: 'Day, Date | Time',
       venueFa: 'محل برگزاری، نام سالن',
@@ -1674,7 +1699,7 @@
       webLink: 'example.com'
     };
 
-    var DEMO_OPTIONS = { advisor: false, advisor2: false, examiners: true, keywords: false, qr: false, contact: false };
+    var DEMO_OPTIONS = { advisor: false, examiners: true, keywords: false, qr: false, contact: false };
 
     /* ---------- Helpers ---------- */
     function toast(msg) {
@@ -1682,16 +1707,6 @@
       t.textContent = msg;
       t.classList.add('show');
       setTimeout(function () { t.classList.remove('show'); }, 2600);
-    }
-
-    function joinFa(a, b) {
-      a = (a || '').trim(); b = (b || '').trim();
-      return a && b ? a + ' و ' + b : (a || b);
-    }
-
-    function joinEn(a, b) {
-      a = (a || '').trim(); b = (b || '').trim();
-      return a && b ? a + ' & ' + b : (a || b);
     }
 
     /* ---------- Form <-> Preview ---------- */
@@ -1703,11 +1718,58 @@
       fields.brandFa = [fields.orgFa, fields.orgFaSub].filter(Boolean).join(' • ');
       fields.noteCombined = [fields.noteFa, fields.noteEn].filter(Boolean).join(' • ');
       fields.contactCombined = [fields.contact1, fields.contact2].filter(Boolean).join(' | ');
-      fields.intExCombined = joinFa(fields.intEx1Fa, fields.intEx2Fa);
-      fields.intExCombinedEn = joinEn(fields.intEx1En, fields.intEx2En);
-      fields.extExCombined = joinFa(fields.extEx1Fa, fields.extEx2Fa);
-      fields.extExCombinedEn = joinEn(fields.extEx1En, fields.extEx2En);
       return fields;
+    }
+
+    /* People rendered into the two previews */
+    function renderPeople() {
+      /* ---- portrait: supervisor / advisor groups ---- */
+      document.getElementById('p-supervisors').innerHTML =
+        personGroupHtml('supervisors', PEOPLE.supervisors);
+      document.getElementById('p-advisors').innerHTML =
+        personGroupHtml('advisors', PEOPLE.advisors);
+
+      /* ---- portrait: examiners columns ---- */
+      var hasInt = PEOPLE.intExaminers.length > 0;
+      var hasExt = PEOPLE.extExaminers.length > 0;
+      document.getElementById('p-int-col').style.display = hasInt ? '' : 'none';
+      document.getElementById('p-ext-col').style.display = hasExt ? '' : 'none';
+      document.getElementById('p-examiners-card').style.display = (hasInt || hasExt) ? '' : 'none';
+      document.getElementById('p-int-examiners').innerHTML = nameRowsHtml(PEOPLE.intExaminers);
+      document.getElementById('p-ext-examiners').innerHTML = nameRowsHtml(PEOPLE.extExaminers);
+
+      /* ---- landscape rows ---- */
+      document.getElementById('l-supervisors').innerHTML = personRowsLandscapeHtml('supervisors', PEOPLE.supervisors);
+      document.getElementById('l-advisors').innerHTML = personRowsLandscapeHtml('advisors', PEOPLE.advisors);
+      document.getElementById('l-int-examiners').innerHTML = personRowsLandscapeHtml('intExaminers', PEOPLE.intExaminers);
+      document.getElementById('l-ext-examiners').innerHTML = personRowsLandscapeHtml('extExaminers', PEOPLE.extExaminers);
+    }
+
+    /* portrait: one labeled group with stacked name rows */
+    function personGroupHtml(group, list) {
+      if (!list.length) return '';
+      var L = GROUP_LABELS[group];
+      var html = '<div class="person-label"><span>' + L.fa + '</span><span class="label-en">' + L.en + '</span></div>';
+      html += nameRowsHtml(list);
+      return html;
+    }
+
+    function nameRowsHtml(list) {
+      return list.map(function (p) {
+        return '<div class="person-name"><span>' + esc(p.fa) + '</span><span class="name-en">' + esc(p.en) + '</span></div>';
+      }).join('');
+    }
+
+    /* landscape: one row per person; role badge on the first row of each group */
+    function personRowsLandscapeHtml(group, list) {
+      var L = GROUP_LABELS[group];
+      return list.map(function (p, i) {
+        return '<div class="person-row">' +
+          '<span class="role-badge">' + (i === 0 ? L.role : '') + '</span>' +
+          '<span class="person-name-fa' + (list.length > 1 ? ' compact' : '') + '">' + esc(p.fa) + '</span>' +
+          '<span class="person-name-en' + (list.length > 1 ? ' compact' : '') + '">' + esc(p.en) + '</span>' +
+          '</div>';
+      }).join('');
     }
 
     function applyData() {
@@ -1720,6 +1782,7 @@
       document.querySelectorAll('[data-fill="subtitleFa"], [data-fill="subtitleEn"]').forEach(function (el) {
         el.style.display = (fields[el.dataset.fill] || '').trim() ? '' : 'none';
       });
+      renderPeople();
       fitTitles(fields);
       applyOptions();
     }
@@ -1810,6 +1873,7 @@
     function collectAll() {
       return {
         fields: collectFields(),
+        people: JSON.parse(JSON.stringify(PEOPLE)),
         options: (function () {
           var o = {};
           document.querySelectorAll('[data-opt-toggle]').forEach(function (cb) {
@@ -1821,7 +1885,30 @@
       };
     }
 
+    /* Older saves stored people as fixed fields (supFa, intEx1Fa, ...) */
+    function peopleFromLegacyFields(f) {
+      function one(fa, en) {
+        return (fa || en) ? [{ fa: fa || '', en: en || '' }] : [];
+      }
+      function pair(fa1, en1, fa2, en2) {
+        return one(fa1, en1).concat(one(fa2, en2));
+      }
+      return {
+        supervisors: one(f.supFa, f.supEn),
+        advisors: pair(f.advFa, f.advEn, f.adv2Fa, f.adv2En),
+        intExaminers: pair(f.intEx1Fa, f.intEx1En, f.intEx2Fa, f.intEx2En),
+        extExaminers: pair(f.extEx1Fa, f.extEx1En, f.extEx2Fa, f.extEx2En)
+      };
+    }
+
     function applyAll(data) {
+      if (data.people) {
+        PEOPLE = normalizePeople(data.people);
+      } else if (data.fields) {
+        PEOPLE = normalizePeople(peopleFromLegacyFields(data.fields));
+      }
+      renderPeopleForm();
+
       if (data.fields) {
         document.querySelectorAll('[data-key]').forEach(function (el) {
           var k = el.dataset.key;
@@ -2048,9 +2135,19 @@
         applyTheme('dark');
       }
 
-      applyAll({ fields: DEMO, options: DEMO_OPTIONS, logo: DEFAULT_LOGO });
+      applyAll({ fields: DEMO, people: PEOPLE, options: DEMO_OPTIONS, logo: DEFAULT_LOGO });
 
-      document.getElementById('eventForm').addEventListener('input', applyData);
+      document.getElementById('eventForm').addEventListener('input', function (e) {
+        var t = e.target;
+        if (t && t.getAttribute && t.getAttribute('data-person')) {
+          var g = t.getAttribute('data-person');
+          var i = parseInt(t.getAttribute('data-idx'), 10);
+          var k = t.getAttribute('data-pkey');
+          if (PEOPLE[g] && PEOPLE[g][i]) PEOPLE[g][i][k] = t.value;
+        }
+        applyData();
+      });
+
       document.getElementById('eventForm').addEventListener('change', function (e) {
         if (e.target && e.target.id === 'f_type') onTypeChange();
         else applyData();

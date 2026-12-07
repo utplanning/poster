@@ -261,6 +261,53 @@
       display: none !important;
     }
 
+    /* ===== Dynamic people rows (add / remove) ===== */
+    .people-group {
+      position: relative;
+    }
+
+    .people-add {
+      display: block;
+      width: 100%;
+      margin-top: 8px;
+      padding: 6px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      font-family: inherit;
+      color: var(--accent-text);
+      background: transparent;
+      border: 1px dashed var(--accent-line);
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .people-add:hover {
+      background: var(--accent-soft);
+    }
+
+    .people-remove {
+      position: absolute;
+      left: -22px;
+      top: 2px;
+      cursor: pointer;
+      color: #e05252;
+      font-size: 12px;
+      font-weight: 700;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .person-name:hover .people-remove,
+    .person-row:hover .people-remove {
+      opacity: 1;
+    }
+
+    [contenteditable="true"][data-ph]:empty::before {
+      content: attr(data-ph);
+      color: var(--text-muted);
+      opacity: 0.6;
+    }
+
     /* Poster Container: 1080px x 1350px (Optimal 4:5 LinkedIn & Web Portrait Ratio) */
     .poster {
       width: 1080px;
@@ -581,6 +628,11 @@
       justify-content: space-between;
       align-items: baseline;
       gap: 10px;
+      position: relative;
+    }
+
+    .person-name + .person-name {
+      margin-top: 10px;
     }
 
     .person-name .name-en {
@@ -776,7 +828,9 @@
       }
 
       .toolbar,
-      .options-panel {
+      .options-panel,
+      .people-add,
+      .people-remove {
         display: none !important;
       }
 
@@ -797,7 +851,7 @@
   <div class="toolbar">
     <div class="status">
       <span class="badge">قالب قابل ویرایش زنده</span>
-      <span>روی هر بخش کلیک کنید و متن را تغییر دهید؛ بخش‌های اختیاری را از «گزینه‌های بیشتر» اضافه یا حذف کنید.</span>
+      <span>روی هر بخش کلیک کنید و متن را تغییر دهید؛ برای افراد از «＋ افزودن» و «✕» استفاده کنید.</span>
     </div>
     <div class="btn-group">
       <button class="btn-theme" id="themeToggle" onclick="toggleTheme()">☀️ تم روشن</button>
@@ -822,8 +876,7 @@
     </div>
     <div class="opt-group">
       <h4>بخش‌های اختیاری / Optional Blocks</h4>
-      <label class="opt-check"><input type="checkbox" data-opt-toggle="advisor" checked onchange="applyOptions()"> استاد مشاور (Advisor)</label>
-      <label class="opt-check"><input type="checkbox" data-opt-toggle="advisor2" checked onchange="applyOptions()"> استاد مشاور دوم (Second Advisor)</label>
+      <label class="opt-check"><input type="checkbox" data-opt-toggle="advisor" checked onchange="applyOptions()"> استاد مشاور (Advisors)</label>
       <label class="opt-check"><input type="checkbox" data-opt-toggle="examiners" checked onchange="applyOptions()"> داوران داخلی و خارجی (Examiners)</label>
       <label class="opt-check"><input type="checkbox" data-opt-toggle="keywords" checked onchange="applyOptions()"> کلمات کلیدی و چکیده (Keywords &amp; Abstract)</label>
       <label class="opt-check"><input type="checkbox" data-opt-toggle="qr" checked onchange="applyOptions()"> QR و لینک جلسه مجازی (QR / Virtual Link)</label>
@@ -857,28 +910,28 @@
     <section class="title-section">
       <div class="topic-tag" contenteditable="true">عنوان پژوهش / Research Title</div>
       <div class="main-title-fa" contenteditable="true"
-           data-s="«تبیین اثرات مسکن دوم بر سکونتگاه‌ها»"
-           data-b="«[عنوان کامل پژوهش یا پایان‌نامه به فارسی]»">«تبیین اثرات مسکن دوم بر سکونتگاه‌ها»</div>
+           data-s="«عنوان کامل پژوهش یا پایان‌نامه به فارسی»"
+           data-b="«[عنوان کامل پژوهش یا پایان‌نامه به فارسی]»">«عنوان کامل پژوهش یا پایان‌نامه به فارسی»</div>
       <div class="main-title-sub" contenteditable="true"
-           data-s="بررسی موردی شهرهای ساحلی دریای خزر"
-           data-b="[زیرعنوان پژوهش — در صورت نیاز]">بررسی موردی شهرهای ساحلی دریای خزر</div>
+           data-s="زیرعنوان پژوهش در صورت نیاز"
+           data-b="[زیرعنوان پژوهش — در صورت نیاز]">زیرعنوان پژوهش در صورت نیاز</div>
       <div class="main-title-en" contenteditable="true"
-           data-s="&quot;Explaining the Impacts of Second Homes on Settlements&quot;"
-           data-b="&quot;[Full English Research / Thesis Title]&quot;">"Explaining the Impacts of Second Homes on Settlements"</div>
+           data-s="&quot;Full English Research / Thesis Title&quot;"
+           data-b="&quot;[Full English Research / Thesis Title]&quot;">"Full English Research / Thesis Title"</div>
       <div class="main-title-en-sub" contenteditable="true"
-           data-s="A Case Study of Coastal Settlements along the Caspian Sea"
-           data-b="[Optional English subtitle]">A Case Study of Coastal Settlements along the Caspian Sea</div>
+           data-s="Optional English subtitle"
+           data-b="[Optional English subtitle]">Optional English subtitle</div>
     </section>
 
     <!-- Optional Keywords / Abstract Strip -->
     <section class="keywords-strip opt-block" data-opt="keywords">
       <div class="keywords-tag" contenteditable="true">کلمات کلیدی / چکیده کوتاه — Keywords &amp; Short Abstract</div>
       <div class="keywords-fa" contenteditable="true"
-           data-s="مسکن دوم؛ سکونتگاه‌ها؛ برنامه‌ریزی شهری؛ گردشگری"
-           data-b="[کلمات کلیدی پژوهش را با «؛» جدا کنید]">مسکن دوم؛ سکونتگاه‌ها؛ برنامه‌ریزی شهری؛ گردشگری</div>
+           data-s="کلمه اول؛ کلمه دوم؛ کلمه سوم"
+           data-b="[کلمات کلیدی پژوهش را با «؛» جدا کنید]">کلمه اول؛ کلمه دوم؛ کلمه سوم</div>
       <div class="keywords-en" contenteditable="true"
-           data-s="Second Homes; Settlements; Urban Planning; Tourism"
-           data-b="[Keywords separated by semicolons]">Second Homes; Settlements; Urban Planning; Tourism</div>
+           data-s="Keyword One; Keyword Two; Keyword Three"
+           data-b="[Keywords separated by semicolons]">Keyword One; Keyword Two; Keyword Three</div>
     </section>
 
     <!-- Two-Column Cards: Presenter & Committee -->
@@ -910,11 +963,11 @@
           </div>
           <div class="person-name" style="font-size: 15px;">
             <span contenteditable="true"
-                  data-s="کارشناسی ارشد برنامه‌ریزی شهری"
-                  data-b="[مقطع و رشته تحصیلی]">کارشناسی ارشد برنامه‌ریزی شهری</span>
+                  data-s="مقطع و رشته تحصیلی"
+                  data-b="[مقطع و رشته تحصیلی]">مقطع و رشته تحصیلی</span>
             <span class="name-en" contenteditable="true"
-                  data-s="M.Sc. in Urban Planning"
-                  data-b="[Degree &amp; Program]">M.Sc. in Urban Planning</span>
+                  data-s="Degree & Program"
+                  data-b="[Degree &amp; Program]">Degree & Program</span>
           </div>
         </div>
       </div>
@@ -925,7 +978,7 @@
           <span>کمیته علمی</span>
           <span class="en-sub">Academic Committee</span>
         </div>
-        <div class="person-row">
+        <div class="person-row people-group" id="group-supervisors">
           <div class="person-label">
             <span>استاد راهنما</span>
             <span class="label-en">Supervisor</span>
@@ -937,9 +990,11 @@
             <span class="name-en" contenteditable="true"
                   data-s="Supervisor Name"
                   data-b="[Supervisor Name]">Supervisor Name</span>
+            <span class="people-remove" onclick="removePersonRow(this)">✕</span>
           </div>
+          <button type="button" class="people-add" onclick="addPersonRow('supervisors')">＋ افزودن استاد راهنما</button>
         </div>
-        <div class="person-row opt-block" data-opt="advisor">
+        <div class="person-row people-group opt-block" data-opt="advisor" id="group-advisors">
           <div class="person-label">
             <span>استاد مشاور</span>
             <span class="label-en">Advisor</span>
@@ -951,80 +1006,54 @@
             <span class="name-en" contenteditable="true"
                   data-s="Advisor Name"
                   data-b="[Advisor Name]">Advisor Name</span>
+            <span class="people-remove" onclick="removePersonRow(this)">✕</span>
           </div>
-        </div>
-        <div class="person-row opt-block" data-opt="advisor2">
-          <div class="person-label">
-            <span>استاد مشاور دوم</span>
-            <span class="label-en">Second Advisor</span>
-          </div>
-          <div class="person-name">
-            <span contenteditable="true"
-                  data-s="نام مشاور دوم"
-                  data-b="[استاد مشاور دوم]">نام مشاور دوم</span>
-            <span class="name-en" contenteditable="true"
-                  data-s="Second Advisor Name"
-                  data-b="[Second Advisor Name]">Second Advisor Name</span>
-          </div>
+          <button type="button" class="people-add" onclick="addPersonRow('advisors')">＋ افزودن استاد مشاور</button>
         </div>
       </div>
     </div>
 
     <!-- Optional Full-Width Examiners Card -->
-    <section class="examiners-card opt-block" data-opt="examiners">
-      <div>
-        <div class="card-header">
-          <span>داوران داخلی</span>
-          <span class="en-sub">Internal Examiners</span>
-        </div>
-        <div class="person-row">
-          <div class="person-name">
-            <span contenteditable="true"
-                  data-s="نام داور داخلی اول"
-                  data-b="[نام داور داخلی]">نام داور داخلی اول</span>
-            <span class="name-en" contenteditable="true"
-                  data-s="Internal Examiner 1"
-                  data-b="[Internal Examiner]">Internal Examiner 1</span>
+    <div class="opt-block" data-opt="examiners">
+      <section class="examiners-card">
+        <div>
+          <div class="card-header">
+            <span>داوران داخلی</span>
+            <span class="en-sub">Internal Examiners</span>
+          </div>
+          <div class="person-row people-group" id="group-int-examiners">
+            <div class="person-name">
+              <span contenteditable="true"
+                    data-s="نام داور داخلی"
+                    data-b="[نام داور داخلی]">نام داور داخلی</span>
+              <span class="name-en" contenteditable="true"
+                    data-s="Internal Examiner"
+                    data-b="[Internal Examiner]">Internal Examiner</span>
+              <span class="people-remove" onclick="removePersonRow(this)">✕</span>
+            </div>
+            <button type="button" class="people-add" onclick="addPersonRow('int-examiners')">＋ افزودن داور داخلی</button>
           </div>
         </div>
-        <div class="person-row">
-          <div class="person-name">
-            <span contenteditable="true"
-                  data-s="نام داور داخلی دوم"
-                  data-b="[نام داور داخلی دوم]">نام داور داخلی دوم</span>
-            <span class="name-en" contenteditable="true"
-                  data-s="Second Internal Examiner"
-                  data-b="[Second Internal Examiner]">Second Internal Examiner</span>
+        <div>
+          <div class="card-header">
+            <span>داوران خارجی</span>
+            <span class="en-sub">External Examiners</span>
+          </div>
+          <div class="person-row people-group" id="group-ext-examiners">
+            <div class="person-name">
+              <span contenteditable="true"
+                    data-s="نام داور خارجی"
+                    data-b="[نام داور خارجی]">نام داور خارجی</span>
+              <span class="name-en" contenteditable="true"
+                    data-s="External Examiner"
+                    data-b="[External Examiner]">External Examiner</span>
+              <span class="people-remove" onclick="removePersonRow(this)">✕</span>
+            </div>
+            <button type="button" class="people-add" onclick="addPersonRow('ext-examiners')">＋ افزودن داور خارجی</button>
           </div>
         </div>
-      </div>
-      <div>
-        <div class="card-header">
-          <span>داوران خارجی</span>
-          <span class="en-sub">External Examiners</span>
-        </div>
-        <div class="person-row">
-          <div class="person-name">
-            <span contenteditable="true"
-                  data-s="نام داور خارجی اول"
-                  data-b="[نام داور خارجی]">نام داور خارجی اول</span>
-            <span class="name-en" contenteditable="true"
-                  data-s="External Examiner 1"
-                  data-b="[External Examiner]">External Examiner 1</span>
-          </div>
-        </div>
-        <div class="person-row">
-          <div class="person-name">
-            <span contenteditable="true"
-                  data-s="نام داور خارجی دوم"
-                  data-b="[نام داور خارجی دوم]">نام داور خارجی دوم</span>
-            <span class="name-en" contenteditable="true"
-                  data-s="Second External Examiner"
-                  data-b="[Second External Examiner]">Second External Examiner</span>
-          </div>
-        </div>
-      </div>
-    </section>
+      </section>
+    </div>
 
     <!-- Time & Venue Highlight Bar -->
     <section class="schedule-bar">
@@ -1033,11 +1062,11 @@
         <div class="schedule-icon">🕒</div>
         <div class="schedule-info">
           <div class="schedule-val-fa" contenteditable="true"
-               data-s="سه‌شنبه ۲۶ آبان‌ماه | ۱۴:۰۰ الی ۱۶:۰۰"
-               data-b="[روز و تاریخ] | [ساعت برگزاری]">سه‌شنبه ۲۶ آبان‌ماه | ۱۴:۰۰ الی ۱۶:۰۰</div>
+               data-s="روز و تاریخ | ساعت برگزاری"
+               data-b="[روز و تاریخ] | [ساعت برگزاری]">روز و تاریخ | ساعت برگزاری</div>
           <div class="schedule-val-en" contenteditable="true"
-               data-s="Tuesday, Nov 17 | 14:00 - 16:00"
-               data-b="[Day, Date] | [Time]">Tuesday, Nov 17 | 14:00 - 16:00</div>
+               data-s="Day, Date | Time"
+               data-b="[Day, Date] | [Time]">Day, Date | Time</div>
         </div>
       </div>
 
@@ -1046,11 +1075,11 @@
         <div class="schedule-icon">📍</div>
         <div class="schedule-info">
           <div class="schedule-val-fa" contenteditable="true"
-               data-s="دانشکده شهرسازی دانشگاه تهران، ساختمان وصال"
-               data-b="[دانشکده شهرسازی، نام سالن یا طبقه]">دانشکده شهرسازی دانشگاه تهران، ساختمان وصال</div>
+               data-s="محل برگزاری، نام سالن"
+               data-b="[دانشکده شهرسازی، نام سالن یا طبقه]">محل برگزاری، نام سالن</div>
           <div class="schedule-val-en" contenteditable="true"
-               data-s="Vesal Building, School of Urban Planning, UT"
-               data-b="[Hall Name, School of Urban Planning, UT]">Vesal Building, School of Urban Planning, UT</div>
+               data-s="Venue & Hall Name"
+               data-b="[Hall Name, School / University]">Venue & Hall Name</div>
         </div>
       </div>
 
@@ -1087,13 +1116,13 @@
       <div class="footer-links">
         <div class="contact-info opt-block" data-opt="contact">
           <div class="contact-line" contenteditable="true"
-               data-s="info@urban.ut.ac.ir"
-               data-b="[email@ut.ac.ir]">info@urban.ut.ac.ir</div>
+               data-s="email@example.com"
+               data-b="[email@ut.ac.ir]">email@example.com</div>
           <div class="contact-line" contenteditable="true"
-               data-s="instagram.com/urban_ut"
-               data-b="[social media handle]">instagram.com/urban_ut</div>
+               data-s="instagram.com/your_page"
+               data-b="[social media handle]">instagram.com/your_page</div>
         </div>
-        <div class="web-link" contenteditable="true">urban.ut.ac.ir</div>
+        <div class="web-link" contenteditable="true">example.com</div>
       </div>
     </footer>
   </div>
@@ -1122,6 +1151,26 @@
     function toggleTheme() {
       var current = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
       applyTheme(current === 'light' ? 'dark' : 'light');
+    }
+
+    /* ---------- Dynamic people rows (add / remove) ---------- */
+    function addPersonRow(groupId) {
+      var wrap = document.getElementById('group-' + groupId);
+      if (!wrap) return;
+      var row = document.createElement('div');
+      row.className = 'person-name';
+      row.innerHTML =
+        '<span contenteditable="true" data-ph="نام"></span>' +
+        '<span class="name-en" contenteditable="true" data-ph="Name"></span>' +
+        '<span class="people-remove" onclick="removePersonRow(this)">✕</span>';
+      wrap.insertBefore(row, wrap.querySelector('.people-add'));
+      var first = row.querySelector('[contenteditable]');
+      if (first) first.focus();
+    }
+
+    function removePersonRow(btn) {
+      var row = btn.closest('.person-name');
+      if (row) row.remove();
     }
 
     function toggleOptions() {

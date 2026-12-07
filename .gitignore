@@ -2,6 +2,7 @@
 # (keeps local work files, exports and backups out of git)
 
 *
+!index.html
 !poster-generator.html
 !poster-template.html
 !poster-landscape-template.html

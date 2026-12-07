@@ -1,0 +1,11 @@
+# Only the poster tools are tracked in this repository.
+# (keeps local work files, exports and backups out of git)
+
+*
+!poster-generator.html
+!poster-template.html
+!poster-landscape-template.html
+!ut-logo.png
+!README.md
+!LICENSE
+!.gitignore

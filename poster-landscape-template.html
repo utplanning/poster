@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>قالب افقی پوستر و بنر دفاع برای لینکدین و سایت | LinkedIn Landscape Poster</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Vazirmatn:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    /* ===================== THEMES =====================
+       Dark (default) = original navy/gold design
+       Light          = white/cyan/navy palette           */
+    :root {
+      /* -- dark theme (default) -- */
+      --accent: #cba052;
+      --accent-2: #a87930;
+      --accent-text: #cba052;
+      --accent-soft: rgba(203, 160, 82, 0.18);
+      --accent-line: rgba(203, 160, 82, 0.35);
+      --frame-line: rgba(203, 160, 82, 0.3);
+      --frame-dash: rgba(203, 160, 82, 0.15);
+      --heading: #ffffff;
+      --text: #e2e8f0;
+      --text-soft: #cbd5e1;
+      --text-muted: #94a3b8;
+      --subtitle: #f5e7c8;
+      --panel-bg: rgba(255, 255, 255, 0.05);
+      --panel-border: rgba(255, 255, 255, 0.1);
+      --keywords-bg: rgba(255, 255, 255, 0.035);
+      --schedule-bg: linear-gradient(135deg, rgba(203, 160, 82, 0.14) 0%, rgba(255, 255, 255, 0.04) 100%);
+      --poster-bg: linear-gradient(135deg, #051527 0%, #0c2b4d 55%, #081d33 100%);
+      --poster-glow-1: rgba(203, 160, 82, 0.15);
+      --poster-glow-2: rgba(2, 132, 199, 0.14);
+      --grid-line: rgba(255, 255, 255, 0.03);
+      --border-soft: rgba(255, 255, 255, 0.12);
+      --border-mid: rgba(255, 255, 255, 0.14);
+      --border-faint: rgba(255, 255, 255, 0.15);
+      --badge-fg: #000000;
+      --shadow-poster: rgba(0, 0, 0, 0.4);
+      --shadow-card: rgba(0, 0, 0, 0.2);
+      --title-shadow: rgba(0, 0, 0, 0.5);
+      --edit-outline: rgba(203, 160, 82, 0.6);
+      --text-main: #0f172a;
+      --bg-canvas: #e2e8f0;
+    }
+
+    [data-theme="light"] {
+      --cyan: #00a5ce;
+      --cyan-deep: #0077a3;
+      --cyan-soft: #eaf6fb;
+      --cyan-line: #bfe3ef;
+      --navy: #0b2c47;
+      --ink: #0b2338;
+      --body: #33475b;
+      --muted: #64748b;
+      --line: #dbe7ee;
+      --panel: #f2f9fc;
+      --text-main: #0f172a;
+      --bg-canvas: #e8eaee;
+
+      --accent: var(--cyan);
+      --accent-2: var(--cyan-deep);
+      --accent-text: var(--cyan-deep);
+      --accent-soft: var(--cyan-soft);
+      --accent-line: var(--cyan-line);
+      --frame-line: var(--cyan-line);
+      --frame-dash: rgba(0, 165, 206, 0.18);
+      --heading: var(--navy);
+      --text: var(--body);
+      --text-soft: var(--muted);
+      --text-muted: var(--muted);
+      --subtitle: var(--cyan-deep);
+      --panel-bg: #ffffff;
+      --panel-border: var(--cyan-line);
+      --keywords-bg: var(--cyan-soft);
+      --schedule-bg: linear-gradient(120deg, var(--cyan-soft) 0%, #ffffff 100%);
+      --poster-bg: linear-gradient(155deg, #ffffff 0%, #f7fbfd 60%, #eef6fa 100%);
+      --poster-glow-1: rgba(0, 165, 206, 0.10);
+      --poster-glow-2: rgba(0, 119, 163, 0.07);
+      --grid-line: rgba(11, 44, 71, 0.03);
+      --border-soft: var(--line);
+      --border-mid: var(--line);
+      --border-faint: var(--cyan-line);
+      --badge-fg: #ffffff;
+      --shadow-poster: rgba(11, 44, 71, 0.25);
+      --shadow-card: rgba(11, 44, 71, 0.08);
+      --title-shadow: rgba(0, 0, 0, 0);
+      --edit-outline: rgba(0, 165, 206, 0.7);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-canvas);
+      font-family: 'Vazirmatn', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 30px 15px;
+      min-height: 100vh;
+      color: var(--text-main);
+    }
+
+    /* Top Control Bar */
+    .toolbar {
+      width: 1200px;
+      max-width: 95vw;
+      background: #ffffff;
+      padding: 14px 24px;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 14px;
+    }
+
+    .toolbar .status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      color: var(--accent-2);
+    }
+
+    .toolbar .badge {
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .toolbar .btn-group {
+      display: flex;
+      gap: 10px;
+    }
+
+    .toolbar button {
+      cursor: pointer;
+      border: none;
+      padding: 9px 18px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-print {
+      background: var(--accent-2);
+      color: #fff;
+    }
+
+    .btn-print:hover {
+      filter: brightness(0.92);
+      transform: translateY(-1px);
+    }
+
+    .btn-toggle {
+      background: #f1f5f9;
+      color: #334155;
+    }
+
+    .btn-toggle:hover {
+      background: #e2e8f0;
+    }
+
+    .btn-options {
+      background: var(--accent-soft);
+      color: var(--accent-text);
+    }
+
+    .btn-options:hover {
+      filter: brightness(0.96);
+    }
+
+    .btn-theme {
+      background: #0f172a;
+      color: #fbbf24;
+    }
+
+    .btn-theme:hover {
+      background: #1e293b;
+    }
+
+    /* ===== Options Panel ===== */
+    .options-panel {
+      width: 1200px;
+      max-width: 95vw;
+      background: #ffffff;
+      padding: 18px 24px;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      margin-bottom: 24px;
+      display: none;
+      flex-wrap: wrap;
+      gap: 16px 28px;
+      font-size: 13px;
+    }
+
+    .options-panel.open {
+      display: flex;
+    }
+
+    .opt-group {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      min-width: 240px;
+    }
+
+    .opt-group h4 {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--accent-2);
+      margin-bottom: 2px;
+    }
+
+    .opt-check {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .opt-check input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--accent-2);
+      cursor: pointer;
+    }
+
+    .opt-select {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--accent-line);
+      background: var(--panel, #f8fafc);
+      color: var(--accent-2);
+      cursor: pointer;
+    }
+
+    /* Optional detail blocks */
+    .opt-block.is-hidden {
+      display: none !important;
+    }
+
+    /* Landscape Poster Container: 1200px x 630px (Optimal 1.91:1 LinkedIn Post & Website Banner Ratio) */
+    .poster-landscape {
+      width: 1200px;
+      height: 630px;
+      position: relative;
+      background: var(--poster-bg);
+      color: var(--text);
+      padding: 35px 45px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-radius: 4px;
+      box-shadow: 0 20px 50px var(--shadow-poster);
+      overflow: hidden;
+      box-sizing: border-box;
+    }
+
+    /* Architectural Geometric Background */
+    .poster-landscape::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-image:
+        radial-gradient(circle at 90% 20%, var(--poster-glow-1) 0%, transparent 45%),
+        radial-gradient(circle at 10% 85%, var(--poster-glow-2) 0%, transparent 50%),
+        linear-gradient(var(--grid-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 35px 35px, 35px 35px;
+      pointer-events: none;
+    }
+
+    /* Framing */
+    .frame-border {
+      position: absolute;
+      top: 16px; bottom: 16px; left: 16px; right: 16px;
+      border: 1px solid var(--frame-line);
+      pointer-events: none;
+    }
+
+    /* Header */
+    .header {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border-mid);
+      padding-bottom: 13px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .logo-emblem {
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--accent-line);
+    }
+
+    [data-theme="light"] .logo-emblem {
+      background: #ffffff;
+      box-shadow: 0 4px 14px rgba(11, 44, 71, 0.10);
+    }
+
+    .ut-logo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .brand-texts {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand-fa {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--heading);
+    }
+
+    .brand-en {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--accent-text);
+      direction: ltr;
+      text-align: right;
+    }
+
+    .badge-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .badge-pill {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+      color: var(--badge-fg);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 5px 14px;
+      border-radius: 4px;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      box-shadow: 0 4px 12px var(--shadow-card);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .badge-text-fa {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-soft);
+    }
+
+    /* Main Body Grid (Two-Column Landscape Layout) */
+    .main-body {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 28px;
+      align-items: stretch;
+      margin: 13px 0;
+      flex-grow: 1;
+    }
+
+    /* Left Column: Research Title & Schedule */
+    .left-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .title-box {
+      background: var(--panel-bg);
+      border-right: 4px solid var(--accent);
+      border-radius: 6px;
+      padding: 16px 22px;
+      box-shadow: 0 8px 25px var(--shadow-card);
+    }
+
+    .title-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent-text);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .title-tag::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: inline-block;
+    }
+
+    .title-fa {
+      font-size: 25px;
+      font-weight: 900;
+      line-height: 1.5;
+      color: var(--heading);
+      margin-bottom: 8px;
+      text-shadow: 0 2px 6px var(--title-shadow);
+    }
+
+    .title-sub {
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.55;
+      color: var(--subtitle);
+      margin-bottom: 8px;
+    }
+
+    .title-en {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.5;
+      color: var(--text-soft);
+      direction: ltr;
+      text-align: left;
+    }
+
+    .title-en-sub {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      line-height: 1.55;
+      color: var(--text-muted);
+      direction: ltr;
+      text-align: left;
+      margin-top: 6px;
+    }
+
+    /* Optional Keywords / Abstract Strip */
+    .keywords-strip {
+      background: var(--keywords-bg);
+      border: 1px dashed var(--accent-line);
+      border-radius: 6px;
+      padding: 10px 16px;
+    }
+
+    .keywords-tag {
+      font-size: 9px;
+      font-weight: 700;
+      color: var(--accent-text);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .keywords-fa {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .keywords-en {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 9px;
+      color: var(--text-muted);
+      direction: ltr;
+      text-align: left;
+      line-height: 1.5;
+      margin-top: 2px;
+    }
+
+    .schedule-strip {
+      background: var(--schedule-bg);
+      border: 1px solid var(--accent-line);
+      border-radius: 6px;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+    }
+
+    .sched-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sched-icon {
+      font-size: 18px;
+      color: var(--accent-text);
+    }
+
+    .sched-text-fa {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--heading);
+    }
+
+    .sched-text-en {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 10px;
+      color: var(--text-soft);
+      direction: ltr;
+      text-align: right;
+    }
+
+    /* Right Column: People Cards & QR */
+    .right-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .info-card {
+      background: var(--panel-bg);
+      border: 1px solid var(--panel-border);
+      border-radius: 6px;
+      padding: 11px 16px;
+    }
+
+    .info-card-header {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--accent-text);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px dashed var(--accent-line);
+      padding-bottom: 5px;
+      margin-bottom: 8px;
+    }
+
+    .info-card-header .en-label {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      direction: ltr;
+      opacity: 0.85;
+    }
+
+    .person-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 5px;
+      gap: 8px;
+    }
+
+    .person-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .role-badge {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 600;
+      min-width: 76px;
+      flex-shrink: 0;
+    }
+
+    .person-name-fa {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--heading);
+      flex-grow: 1;
+      text-align: right;
+    }
+
+    .person-name-fa.compact {
+      font-size: 13px;
+    }
+
+    .person-name-en {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-soft);
+      direction: ltr;
+      text-align: left;
+    }
+
+    .person-name-en.compact {
+      font-size: 10px;
+    }
+
+    /* Bottom strip with QR */
+    .bottom-widget {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--keywords-bg);
+      border: 1px solid var(--accent-line);
+      border-radius: 6px;
+      padding: 8px 16px;
+    }
+
+    .bottom-widget.qr-off {
+      justify-content: flex-end;
+    }
+
+    .qr-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .qr-mini {
+      width: 44px;
+      height: 44px;
+      background: #ffffff;
+      border: 1px solid var(--panel-border);
+      border-radius: 3px;
+      padding: 3px;
+    }
+
+    .qr-mini svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .qr-note {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-soft);
+      line-height: 1.3;
+    }
+
+    .qr-note span {
+      display: block;
+      font-size: 9px;
+      color: var(--text-muted);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      direction: ltr;
+    }
+
+    .venue-badge {
+      text-align: left;
+      direction: ltr;
+    }
+
+    .venue-fa {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--heading);
+      direction: rtl;
+    }
+
+    .venue-en {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 10px;
+      color: var(--accent-text);
+    }
+
+    /* Footer */
+    .footer {
+      position: relative;
+      z-index: 2;
+      border-top: 1px solid var(--border-soft);
+      padding-top: 9px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .footer-note-fa {
+      color: var(--text-soft);
+      font-weight: 600;
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      direction: ltr;
+    }
+
+    .contact-line {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+
+    .footer-url {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      color: var(--accent-text);
+      direction: ltr;
+    }
+
+    /* Editable styling */
+    [contenteditable="true"]:hover {
+      outline: 2px dashed var(--edit-outline);
+      outline-offset: 3px;
+      border-radius: 2px;
+      cursor: text;
+    }
+
+    /* Print / PDF settings for landscape */
+    @page {
+      size: 1200px 630px landscape;
+      margin: 0;
+    }
+
+    @media print {
+      body {
+        background: none;
+        padding: 0;
+      }
+
+      .toolbar,
+      .options-panel {
+        display: none !important;
+      }
+
+      .poster-landscape {
+        width: 1200px;
+        height: 630px;
+        box-shadow: none;
+        border-radius: 0;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Controls Toolbar -->
+  <div class="toolbar">
+    <div class="status">
+      <span class="badge">ابعاد افقی لینکدین (1200 × 630 px)</span>
+      <span>قالب بنر لنداسکیپ مناسب فید لینکدین و تصویر شاخص اخبار وب‌سایت — بخش‌های اختیاری از «گزینه‌های بیشتر»</span>
+    </div>
+    <div class="btn-group">
+      <button class="btn-theme" id="themeToggle" onclick="toggleTheme()">☀️ تم روشن</button>
+      <button class="btn-options" onclick="toggleOptions()">⚙️ گزینه‌های بیشتر</button>
+      <button class="btn-toggle" onclick="togglePlaceholders()">🔄 تغییر بین نمونه / قالب خام</button>
+      <button class="btn-print" onclick="window.print()">🖨️ چاپ / ذخیره بنر (PDF/Image)</button>
+    </div>
+  </div>
+
+  <!-- Options Panel: Event Type + Optional Detail Blocks -->
+  <div class="options-panel" id="optionsPanel">
+    <div class="opt-group">
+      <h4>نوع رویداد / Event Type</h4>
+      <select class="opt-select" id="defenseType" onchange="applyDefenseType()">
+        <option value="proposal">جلسه دفاع از پروپوزال | Proposal Defense</option>
+        <option value="msc">دفاع پایان‌نامه کارشناسی ارشد | MSc Thesis Defense</option>
+        <option value="phd">دفاع رساله دکتری | PhD Thesis Defense</option>
+        <option value="final">دفاع نهایی | Final Defense</option>
+        <option value="seminar">سمینار دانشجویی | Student Seminar</option>
+        <option value="custom">سفارشی (دستی) | Custom</option>
+      </select>
+    </div>
+    <div class="opt-group">
+      <h4>بخش‌های اختیاری / Optional Blocks</h4>
+      <label class="opt-check"><input type="checkbox" data-opt-toggle="advisor" checked onchange="applyOptions()"> استاد مشاور (Advisor)</label>
+      <label class="opt-check"><input type="checkbox" data-opt-toggle="advisor2" onchange="applyOptions()"> استاد مشاور دوم (Second Advisor)</label>
+      <label class="opt-check"><input type="checkbox" data-opt-toggle="examiners" checked onchange="applyOptions()"> داوران داخلی و خارجی (Examiners)</label>
+      <label class="opt-check"><input type="checkbox" data-opt-toggle="keywords" onchange="applyOptions()"> کلمات کلیدی و چکیده (Keywords &amp; Abstract)</label>
+      <label class="opt-check"><input type="checkbox" data-opt-toggle="qr" checked onchange="applyOptions()"> QR و لینک جلسه مجازی (QR / Virtual Link)</label>
+      <label class="opt-check"><input type="checkbox" data-opt-toggle="contact" onchange="applyOptions()"> اطلاعات تماس و شبکه‌های اجتماعی (Contact)</label>
+    </div>
+  </div>
+
+  <!-- Landscape Poster (1200 x 630 px) -->
+  <div class="poster-landscape" id="landscapeElement">
+    <div class="frame-border"></div>
+
+    <!-- Header -->
+    <header class="header">
+      <div class="brand-group">
+        <div class="logo-emblem">
+          <img src="ut-logo.png" alt="لوگوی دانشگاه تهران | University of Tehran Logo" class="ut-logo-img">
+        </div>
+        <div class="brand-texts">
+          <div class="brand-fa" contenteditable="true">دانشگاه تهران • دانشکدگان هنرهای زیبا • دانشکده شهرسازی</div>
+          <div class="brand-en" contenteditable="true">School of Urban Planning | College of Fine Arts | University of Tehran</div>
+        </div>
+      </div>
+      <div class="badge-group">
+        <span class="badge-text-fa" id="badgeFa" contenteditable="true">جلسه دفاع از پروپوزال</span>
+        <span class="badge-pill" id="badgeEn" contenteditable="true">PROPOSAL DEFENSE</span>
+      </div>
+    </header>
+
+    <!-- Main 2-Column Body -->
+    <div class="main-body">
+      <!-- Left Column: Title & Schedule -->
+      <div class="left-col">
+        <div class="title-box">
+          <div class="title-tag" contenteditable="true">عنوان پژوهش / Research Title</div>
+          <div class="title-fa" contenteditable="true"
+               data-s="«تبیین اثرات مسکن دوم بر سکونتگاه‌ها»"
+               data-b="«[عنوان کامل پژوهش یا پایان‌نامه به فارسی]»">«تبیین اثرات مسکن دوم بر سکونتگاه‌ها»</div>
+          <div class="title-sub" contenteditable="true"
+               data-s="بررسی موردی شهرهای ساحلی دریای خزر"
+               data-b="[زیرعنوان پژوهش — در صورت نیاز]">بررسی موردی شهرهای ساحلی دریای خزر</div>
+          <div class="title-en" contenteditable="true"
+               data-s="&quot;Explaining the Impacts of Second Homes on Settlements&quot;"
+               data-b="&quot;[Full English Research / Thesis Title]&quot;">"Explaining the Impacts of Second Homes on Settlements"</div>
+          <div class="title-en-sub" contenteditable="true"
+               data-s="A Case Study of Coastal Settlements along the Caspian Sea"
+               data-b="[Optional English subtitle]">A Case Study of Coastal Settlements along the Caspian Sea</div>
+        </div>
+
+        <!-- Optional Keywords / Abstract -->
+        <div class="keywords-strip opt-block" data-opt="keywords">
+          <div class="keywords-tag" contenteditable="true">کلمات کلیدی / چکیده کوتاه — Keywords &amp; Short Abstract</div>
+          <div class="keywords-fa" contenteditable="true"
+               data-s="مسکن دوم؛ سکونتگاه‌ها؛ برنامه‌ریزی شهری؛ گردشگری"
+               data-b="[کلمات کلیدی پژوهش را با «؛» جدا کنید]">مسکن دوم؛ سکونتگاه‌ها؛ برنامه‌ریزی شهری؛ گردشگری</div>
+          <div class="keywords-en" contenteditable="true"
+               data-s="Second Homes; Settlements; Urban Planning; Tourism"
+               data-b="[Keywords separated by semicolons]">Second Homes; Settlements; Urban Planning; Tourism</div>
+        </div>
+
+        <div class="schedule-strip">
+          <div class="sched-item">
+            <div class="sched-icon">🕒</div>
+            <div>
+              <div class="sched-text-fa" contenteditable="true"
+                   data-s="سه‌شنبه ۲۶ آبان‌ماه | ۱۴:۰۰ تا ۱۶:۰۰"
+                   data-b="[روز و تاریخ] | [ساعت برگزاری]">سه‌شنبه ۲۶ آبان‌ماه | ۱۴:۰۰ تا ۱۶:۰۰</div>
+              <div class="sched-text-en" contenteditable="true"
+                   data-s="Tuesday, Nov 17 | 14:00 - 16:00"
+                   data-b="[Day, Date] | [Time]">Tuesday, Nov 17 | 14:00 - 16:00</div>
+            </div>
+          </div>
+          <div class="sched-item">
+            <div class="sched-icon">📍</div>
+            <div>
+              <div class="sched-text-fa" contenteditable="true"
+                   data-s="دانشکده شهرسازی، ساختمان وصال"
+                   data-b="[دانشکده شهرسازی، نام سالن]">دانشکده شهرسازی، ساختمان وصال</div>
+              <div class="sched-text-en" contenteditable="true"
+                   data-s="Vesal Building, School of Urban Planning"
+                   data-b="[Hall Name, School of Urban Planning]">Vesal Building, School of Urban Planning</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Student, Committee, QR -->
+      <div class="right-col">
+        <!-- Candidate Card -->
+        <div class="info-card">
+          <div class="info-card-header">
+            <span>ارائه‌دهنده (دانشجو)</span>
+            <span class="en-label">Candidate</span>
+          </div>
+          <div class="person-row">
+            <span class="role-badge">نام دانشجو:</span>
+            <span class="person-name-fa" contenteditable="true"
+                  data-s="نام و نام خانوادگی دانشجو"
+                  data-b="[نام و نام خانوادگی دانشجو]">نام و نام خانوادگی دانشجو</span>
+            <span class="person-name-en" contenteditable="true"
+                  data-s="Student Full Name"
+                  data-b="[Student Full Name]">Student Full Name</span>
+          </div>
+          <div class="person-row" style="margin-top: 4px;">
+            <span class="role-badge">مقطع و گرایش:</span>
+            <span class="person-name-fa" style="font-size: 12px; font-weight: 600;" contenteditable="true"
+                  data-s="کارشناسی ارشد برنامه‌ریزی شهری"
+                  data-b="[مقطع و رشته تحصیلی]">کارشناسی ارشد برنامه‌ریزی شهری</span>
+            <span class="person-name-en" style="font-size: 10px;" contenteditable="true"
+                  data-s="M.Sc. in Urban Planning"
+                  data-b="[Degree &amp; Program]">M.Sc. in Urban Planning</span>
+          </div>
+        </div>
+
+        <!-- Committee & Examiners Card -->
+        <div class="info-card">
+          <div class="info-card-header">
+            <span>کمیته علمی و داوران</span>
+            <span class="en-label">Committee &amp; Examiners</span>
+          </div>
+          <div class="person-row">
+            <span class="role-badge">استاد راهنما:</span>
+            <span class="person-name-fa" contenteditable="true"
+                  data-s="نام استاد راهنما"
+                  data-b="[استاد راهنما]">نام استاد راهنما</span>
+            <span class="person-name-en" contenteditable="true"
+                  data-s="Supervisor Name"
+                  data-b="[Supervisor Name]">Supervisor Name</span>
+          </div>
+          <div class="person-row opt-block" data-opt="advisor">
+            <span class="role-badge">استاد مشاور:</span>
+            <span class="person-name-fa" contenteditable="true"
+                  data-s="نام استاد مشاور"
+                  data-b="[استاد مشاور]">نام استاد مشاور</span>
+            <span class="person-name-en" contenteditable="true"
+                  data-s="Advisor Name"
+                  data-b="[Advisor Name]">Advisor Name</span>
+          </div>
+          <div class="person-row opt-block" data-opt="advisor2">
+            <span class="role-badge">مشاور دوم:</span>
+            <span class="person-name-fa" contenteditable="true"
+                  data-s="نام مشاور دوم"
+                  data-b="[استاد مشاور دوم]">نام مشاور دوم</span>
+            <span class="person-name-en" contenteditable="true"
+                  data-s="Second Advisor Name"
+                  data-b="[Second Advisor Name]">Second Advisor Name</span>
+          </div>
+          <div class="person-row opt-block" data-opt="examiners">
+            <span class="role-badge">داور داخلی:</span>
+            <span class="person-name-fa compact" contenteditable="true"
+                  data-s="نام داوران داخلی"
+                  data-b="[نام داوران داخلی]">نام داوران داخلی</span>
+            <span class="person-name-en compact" contenteditable="true"
+                  data-s="Internal Examiners"
+                  data-b="[Internal Examiners]">Internal Examiners</span>
+          </div>
+          <div class="person-row opt-block" data-opt="examiners">
+            <span class="role-badge">داور خارجی:</span>
+            <span class="person-name-fa compact" contenteditable="true"
+                  data-s="نام داوران خارجی"
+                  data-b="[نام داوران خارجی]">نام داوران خارجی</span>
+            <span class="person-name-en compact" contenteditable="true"
+                  data-s="External Examiners"
+                  data-b="[External Examiners]">External Examiners</span>
+          </div>
+        </div>
+
+        <!-- QR Code & Quick Virtual Link -->
+        <div class="bottom-widget">
+          <div class="qr-group opt-block" data-opt="qr">
+            <div class="qr-mini">
+              <svg viewBox="0 0 100 100" fill="#081d34">
+                <rect x="10" y="10" width="25" height="25" fill="#003366"/>
+                <rect x="15" y="15" width="15" height="15" fill="#fff"/>
+                <rect x="18" y="18" width="9" height="9" fill="#003366"/>
+                <rect x="65" y="10" width="25" height="25" fill="#003366"/>
+                <rect x="70" y="15" width="15" height="15" fill="#fff"/>
+                <rect x="73" y="18" width="9" height="9" fill="#003366"/>
+                <rect x="10" y="65" width="25" height="25" fill="#003366"/>
+                <rect x="15" y="70" width="15" height="15" fill="#fff"/>
+                <rect x="18" y="73" width="9" height="9" fill="#003366"/>
+                <rect x="42" y="15" width="8" height="8"/>
+                <rect x="42" y="42" width="16" height="16"/>
+                <rect x="65" y="65" width="10" height="10"/>
+                <rect x="78" y="78" width="12" height="12"/>
+              </svg>
+            </div>
+            <div class="qr-note" contenteditable="true">
+              سامانه جلسات مجازی و لوکیشن
+              <span>Scan for Virtual Session &amp; Location</span>
+            </div>
+          </div>
+          <div class="venue-badge">
+            <div class="venue-fa" contenteditable="true"
+                 data-s="تالار جلسات دانشکده"
+                 data-b="[نام سالن برگزاری]">تالار جلسات دانشکده</div>
+            <div class="venue-en" contenteditable="true"
+                 data-s="Meeting Hall, CFA"
+                 data-b="[Meeting Hall]">Meeting Hall, CFA</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-note-fa" contenteditable="true">
+        حضور کلیه اساتید محترم، پژوهشگران و دانشجویان گرامی آزاد است • All researchers and students are welcome
+      </div>
+      <div class="footer-links">
+        <div class="contact-line opt-block" data-opt="contact" contenteditable="true"
+             data-s="info@urban.ut.ac.ir | instagram.com/urban_ut"
+             data-b="[email | social media handle]">info@urban.ut.ac.ir | instagram.com/urban_ut</div>
+        <div class="footer-url" contenteditable="true">
+          urban.ut.ac.ir
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    /* Event type badges (used by the options panel selector) */
+    var DEFENSE_TYPES = {
+      proposal: { en: 'PROPOSAL DEFENSE', fa: 'جلسه دفاع از پروپوزال' },
+      msc: { en: 'MSc THESIS DEFENSE', fa: 'جلسه دفاع از پایان‌نامه کارشناسی ارشد' },
+      phd: { en: 'PhD THESIS DEFENSE', fa: 'جلسه دفاع از رساله دکتری' },
+      final: { en: 'FINAL DEFENSE', fa: 'جلسه دفاع نهایی' },
+      seminar: { en: 'STUDENT SEMINAR', fa: 'سمینار دانشجویی' },
+      custom: null
+    };
+
+    var THEME_KEY = 'utPosterTheme';
+
+    /* ---------- Theme (dark / light) ---------- */
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      var btn = document.getElementById('themeToggle');
+      if (btn) btn.textContent = theme === 'light' ? '🌙 تم تیره' : '☀️ تم روشن';
+      try { localStorage.setItem(THEME_KEY, theme); } catch (e) {}
+    }
+
+    function toggleTheme() {
+      var current = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+      applyTheme(current === 'light' ? 'dark' : 'light');
+    }
+
+    function toggleOptions() {
+      document.getElementById('optionsPanel').classList.toggle('open');
+    }
+
+    function applyDefenseType() {
+      var key = document.getElementById('defenseType').value;
+      var type = DEFENSE_TYPES[key];
+      if (type) {
+        document.getElementById('badgeEn').innerText = type.en;
+        document.getElementById('badgeFa').innerText = type.fa;
+      }
+    }
+
+    function applyOptions() {
+      document.querySelectorAll('[data-opt-toggle]').forEach(function (cb) {
+        var key = cb.getAttribute('data-opt-toggle');
+        document.querySelectorAll('.opt-block[data-opt="' + key + '"]').forEach(function (block) {
+          block.classList.toggle('is-hidden', !cb.checked);
+        });
+      });
+      var qrOn = document.querySelector('[data-opt-toggle="qr"]').checked;
+      document.querySelectorAll('.bottom-widget').forEach(function (el) {
+        el.classList.toggle('qr-off', !qrOn);
+      });
+    }
+
+    var isSample = true;
+
+    function togglePlaceholders() {
+      isSample = !isSample;
+      document.querySelectorAll('[data-s]').forEach(function (el) {
+        el.innerText = isSample ? el.getAttribute('data-s') : el.getAttribute('data-b');
+      });
+    }
+
+    try {
+      applyTheme(localStorage.getItem(THEME_KEY) === 'light' ? 'light' : 'dark');
+    } catch (e) {
+      applyTheme('dark');
+    }
+    applyOptions();
+    applyDefenseType();
+  </script>
+</body>
+</html>
